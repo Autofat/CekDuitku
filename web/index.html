@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CekDuitku</title>
+  <meta name="theme-color" content="#E97010">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/static/icon-192.png">
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="/js/theme-boot.js"></script>
+</head>
+<body class="bg-bg text-ink font-sans antialiased">
+  <div id="app" class="min-h-dvh md:flex" data-shell="off">
+    <aside id="sidebar" class="hidden md:flex md:flex-col md:w-60 md:shrink-0 md:h-dvh md:sticky md:top-0 bg-card border-r border-line p-5" aria-label="Menu utama"></aside>
+    <div class="min-w-0 flex-1">
+      <main id="main" tabindex="-1" class="mx-auto w-full max-w-lg md:max-w-5xl pb-28 md:pb-10 outline-none"></main>
+    </div>
+    <nav id="bottom-nav" class="md:hidden fixed inset-x-0 bottom-0 z-20 bg-card border-t border-line pb-[env(safe-area-inset-bottom)]" aria-label="Menu utama"></nav>
+  </div>
+  <div id="toasts" class="fixed inset-x-0 bottom-24 md:bottom-6 z-30 flex flex-col items-center gap-2 px-5 pointer-events-none" role="status" aria-live="polite"></div>
+  <noscript><p class="p-5">CekDuitku membutuhkan JavaScript.</p></noscript>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

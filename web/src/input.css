@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+/* Font lokal, tanpa CDN. */
+@font-face { font-family: "Plus Jakarta Sans"; font-weight: 500; font-display: swap; src: url("/static/fonts/plus-jakarta-sans-500.woff2") format("woff2"); }
+@font-face { font-family: "Plus Jakarta Sans"; font-weight: 600; font-display: swap; src: url("/static/fonts/plus-jakarta-sans-600.woff2") format("woff2"); }
+@font-face { font-family: "Plus Jakarta Sans"; font-weight: 700; font-display: swap; src: url("/static/fonts/plus-jakarta-sans-700.woff2") format("woff2"); }
+@font-face { font-family: "Plus Jakarta Sans"; font-weight: 800; font-display: swap; src: url("/static/fonts/plus-jakarta-sans-800.woff2") format("woff2"); }
+
+/* Nilai warna mode terang. Mode gelap menimpa variabel yang sama di bawah (class "dark" di <html>),
+   jadi markup cukup memakai satu nama token: bg-card, text-ink, dst. */
+:root {
+  --bg: #FAF7F2; --card: #FFFFFF; --line: #EBE2D6; --line-strong: #D9CCBC; --track: #EFE8DE;
+  --ink: #2B2420; --ink-soft: #4D4239; --ink-muted: #6A5E54;
+
+  --brand: #E97010; --on-brand: #2B2420; --brand-soft: #F6B887; --brand-tint: #FFE6D0;
+  --brand-ink: #9A4A06; --brand-link: #A64D05; --brand-text: #D2620A;
+
+  --leaf: #3E8E3A; --leaf-tint: #E2F1DE; --leaf-ink: #2A6527; --leaf-deep: #1F4F1C;
+
+  --danger: #D9685C; --danger-tint: #FADAD3; --danger-ink: #8A2A1C; --expense: #A33A30; --danger-line: #E8A9A2;
+
+  --cat-makan: #F59A4B;        --cat-makan-tint: #FFE6D0;        --cat-makan-ink: #9A4A06;
+  --cat-tagihan: #6FA8DC;      --cat-tagihan-tint: #DCEBF7;      --cat-tagihan-ink: #1F5A8C;
+  --cat-belanja: #F2C14E;      --cat-belanja-tint: #FFF0C2;      --cat-belanja-ink: #7A5A06;
+  --cat-transportasi: #4DB6A6; --cat-transportasi-tint: #D3EFEA; --cat-transportasi-ink: #1F6B60;
+  --cat-hiburan: #E58AA3;      --cat-hiburan-tint: #FBDDE5;      --cat-hiburan-ink: #8C2F4A;
+  --cat-lainnya: #BDAEA0;      --cat-lainnya-tint: #EFE8DE;      --cat-lainnya-ink: #6A5E54;
+
+  --tile: #FFFFFF; /* ubin tempat logo di atas latar berwarna */
+  --hero-1: #F7B27A; --hero-2: #F9D0A4; --hero-3: #CFE6C6;
+  --shadow-float: 0 8px 24px rgba(110, 80, 50, 0.14);
+  --shadow-fab: 0 6px 16px rgba(110, 80, 50, 0.28);
+  --shadow-seg: 0 1px 3px rgba(110, 80, 50, 0.18);
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #1A1612; --card: #262019; --line: #3A3128; --line-strong: #4A3F34; --track: #352D25;
+  --ink: #F5EEE6; --ink-soft: #D9CCBE; --ink-muted: #B5A798;
+
+  --on-brand: #1A1612; --brand-soft: #A85A22; --brand-tint: #3D2614;
+  --brand-ink: #FFC999; --brand-link: #FFA95C; --brand-text: #FF9A3D;
+
+  --leaf: #5DB559; --leaf-tint: #1F3320; --leaf-ink: #9BDB95; --leaf-deep: #B5E8B0;
+
+  --danger: #E8776B; --danger-tint: #3F1D19; --danger-ink: #FFB4AA; --expense: #FF8A7C; --danger-line: #7A3A33;
+
+  --cat-makan-tint: #3D2614;        --cat-makan-ink: #FFC999;
+  --cat-tagihan-tint: #1C2E40;      --cat-tagihan-ink: #A9CFF0;
+  --cat-belanja-tint: #3A2F10;      --cat-belanja-ink: #F5D77A;
+  --cat-transportasi-tint: #14332F; --cat-transportasi-ink: #8FDCCF;
+  --cat-hiburan-tint: #40202B;      --cat-hiburan-ink: #F5B3C4;
+  --cat-lainnya: #8F8275;           --cat-lainnya-tint: #352D25; --cat-lainnya-ink: #B5A798;
+
+  --tile: #FAF7F2;
+  --hero-1: #6B3711; --hero-2: #4A3320; --hero-3: #243D24;
+  --shadow-float: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --shadow-fab: 0 6px 16px rgba(0, 0, 0, 0.55);
+  --shadow-seg: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+@theme inline {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-bg: var(--bg); --color-card: var(--card); --color-line: var(--line);
+  --color-line-strong: var(--line-strong); --color-track: var(--track);
+  --color-ink: var(--ink); --color-ink-soft: var(--ink-soft); --color-ink-muted: var(--ink-muted);
+
+  --color-tile: var(--tile);
+  --color-brand: var(--brand); --color-on-brand: var(--on-brand); --color-brand-soft: var(--brand-soft);
+  --color-brand-tint: var(--brand-tint); --color-brand-ink: var(--brand-ink);
+  --color-brand-link: var(--brand-link); --color-brand-text: var(--brand-text);
+
+  --color-leaf: var(--leaf); --color-leaf-tint: var(--leaf-tint);
+  --color-leaf-ink: var(--leaf-ink); --color-leaf-deep: var(--leaf-deep);
+
+  --color-danger: var(--danger); --color-danger-tint: var(--danger-tint); --color-danger-ink: var(--danger-ink);
+  --color-expense: var(--expense); --color-danger-line: var(--danger-line);
+
+  --color-cat-makan: var(--cat-makan); --color-cat-makan-tint: var(--cat-makan-tint); --color-cat-makan-ink: var(--cat-makan-ink);
+  --color-cat-tagihan: var(--cat-tagihan); --color-cat-tagihan-tint: var(--cat-tagihan-tint); --color-cat-tagihan-ink: var(--cat-tagihan-ink);
+  --color-cat-belanja: var(--cat-belanja); --color-cat-belanja-tint: var(--cat-belanja-tint); --color-cat-belanja-ink: var(--cat-belanja-ink);
+  --color-cat-transportasi: var(--cat-transportasi); --color-cat-transportasi-tint: var(--cat-transportasi-tint); --color-cat-transportasi-ink: var(--cat-transportasi-ink);
+  --color-cat-hiburan: var(--cat-hiburan); --color-cat-hiburan-tint: var(--cat-hiburan-tint); --color-cat-hiburan-ink: var(--cat-hiburan-ink);
+  --color-cat-lainnya: var(--cat-lainnya); --color-cat-lainnya-tint: var(--cat-lainnya-tint); --color-cat-lainnya-ink: var(--cat-lainnya-ink);
+
+  --shadow-float: var(--shadow-float);
+  --shadow-fab: var(--shadow-fab);
+  --shadow-seg: var(--shadow-seg);
+
+  --radius-card: 24px;   /* kartu besar */
+  --radius-item: 18px;   /* kartu list, tombol */
+  --radius-field: 14px;  /* input, segmen */
+
+  --text-hero: 36px;     /* angka hero */
+  --text-stat: 30px;     /* angka kartu ringkasan */
+  --text-title: 22px;    /* judul layar */
+  --text-section: 15px;  /* judul bagian */
+  --text-caption: 12px;  /* keterangan, chip; jangan lebih kecil */
+}
+
+@layer base {
+  html { background: var(--bg); }
+  body { font-family: var(--font-sans); color: var(--ink); background: var(--bg); font-weight: 600; -webkit-tap-highlight-color: transparent; }
+  :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  button, [role="button"], a { cursor: pointer; }
+  input, select, textarea, button { font: inherit; }
+  dialog { color: var(--ink); }
+  dialog::backdrop { background: rgba(26, 22, 18, 0.5); }
+}
+
+/* Kepala Beranda: gradien resmi dari DESIGN.md, hanya dipakai di sini. */
+.hero-bg { background: linear-gradient(150deg, var(--hero-1), var(--hero-2), var(--hero-3)); }
+
+/* Layar login tidak menampilkan navigasi. */
+#app[data-shell="off"] #sidebar,
+#app[data-shell="off"] #bottom-nav { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}

@@ -1,0 +1,10 @@
+.env
+*.db
+*.db-shm
+*.db-wal
+*.exe
+tools/
+
+AGENTS.md
+DESIGN.md
+PLAN.md
