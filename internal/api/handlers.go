@@ -112,6 +112,8 @@ func domainError(c *gin.Context, err error) {
 		fail(c, http.StatusBadRequest, string(ve))
 	case errors.Is(err, expense.ErrNotFound):
 		fail(c, http.StatusNotFound, "transaksi tidak ditemukan")
+	case errors.Is(err, expense.ErrCategoryNotFound):
+		fail(c, http.StatusNotFound, "kategori tidak ditemukan")
 	default:
 		serverError(c, err)
 	}
@@ -266,6 +268,58 @@ func (s *server) summaryMerchants(c *gin.Context) {
 		return
 	}
 	c.JSON(http.StatusOK, list)
+}
+
+func (s *server) listCategories(c *gin.Context) {
+	list, err := expense.Categories(c.Request.Context(), s.db)
+	if err != nil {
+		serverError(c, err)
+		return
+	}
+	c.JSON(http.StatusOK, list)
+}
+
+type categoryReq struct {
+	Label     string `json:"label" binding:"required"`
+	Direction string `json:"direction"` // hanya dipakai saat menambah
+	Color     string `json:"color" binding:"required"`
+	Emoji     string `json:"emoji"`
+}
+
+func (s *server) createCategory(c *gin.Context) {
+	var req categoryReq
+	if err := c.ShouldBindJSON(&req); err != nil {
+		fail(c, http.StatusBadRequest, "nama dan warna wajib diisi")
+		return
+	}
+	cat, err := expense.CreateCategory(c.Request.Context(), s.db, req.Label, req.Direction, req.Color, req.Emoji)
+	if err != nil {
+		domainError(c, err)
+		return
+	}
+	c.JSON(http.StatusCreated, cat)
+}
+
+func (s *server) updateCategory(c *gin.Context) {
+	var req categoryReq
+	if err := c.ShouldBindJSON(&req); err != nil {
+		fail(c, http.StatusBadRequest, "nama dan warna wajib diisi")
+		return
+	}
+	cat, err := expense.UpdateCategory(c.Request.Context(), s.db, c.Param("key"), req.Label, req.Color, req.Emoji)
+	if err != nil {
+		domainError(c, err)
+		return
+	}
+	c.JSON(http.StatusOK, cat)
+}
+
+func (s *server) deleteCategory(c *gin.Context) {
+	if err := expense.DeleteCategory(c.Request.Context(), s.db, c.Param("key")); err != nil {
+		domainError(c, err)
+		return
+	}
+	c.Status(http.StatusNoContent)
 }
 
 type settingsBody struct {

@@ -42,25 +42,13 @@ const maxAmount = 1_000_000_000_000
 
 var minDate = time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)
 
-// validCategory: pengeluaran punya enam kategori, pemasukan hanya gaji dan lainnya.
-func validCategory(direction, category string) bool {
-	switch direction {
-	case "out":
-		switch category {
-		case "makan", "transportasi", "belanja", "tagihan", "hiburan", "lainnya":
-			return true
-		}
-	case "in":
-		return category == "gaji" || category == "lainnya"
-	}
-	return false
-}
-
+// Validate memeriksa yang tidak butuh database. Kategori diperiksa di Create dan Update (checkCategory)
+// karena daftarnya bisa diubah pengguna.
 func (in Input) Validate(now time.Time) error {
 	switch {
 	case in.AmountIDR < 1 || in.AmountIDR > maxAmount:
 		return ValidationError("nominal harus bilangan bulat positif dan tidak lebih dari Rp 1.000.000.000.000")
-	case !validCategory(in.Direction, in.Category):
+	case in.Direction != "out" && in.Direction != "in":
 		return ValidationError("arah atau kategori tidak dikenal")
 	case utf8.RuneCountInString(in.Merchant) > 100:
 		return ValidationError("merchant maksimal 100 karakter")
@@ -92,6 +80,9 @@ func scan(s scanner) (Expense, error) {
 }
 
 func Create(ctx context.Context, db *sql.DB, in Input) (Expense, error) {
+	if err := checkCategory(ctx, db, in.Direction, in.Category); err != nil {
+		return Expense{}, err
+	}
 	e, err := scan(db.QueryRowContext(ctx, `
 		INSERT INTO expenses (amount_idr, direction, category, merchant, note, occurred_at, created_at)
 		VALUES (?, ?, ?, ?, ?, ?, ?)
@@ -114,6 +105,9 @@ func Get(ctx context.Context, db *sql.DB, id int64) (Expense, error) {
 }
 
 func Update(ctx context.Context, db *sql.DB, id int64, in Input) (Expense, error) {
+	if err := checkCategory(ctx, db, in.Direction, in.Category); err != nil {
+		return Expense{}, err
+	}
 	e, err := scan(db.QueryRowContext(ctx, `
 		UPDATE expenses SET amount_idr = ?, direction = ?, category = ?, merchant = ?, note = ?, occurred_at = ?
 		WHERE id = ?

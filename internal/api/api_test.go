@@ -84,6 +84,10 @@ func TestAPIRequiresSession(t *testing.T) {
 		{"GET", "/api/expenses/1"},
 		{"PUT", "/api/expenses/1"},
 		{"DELETE", "/api/expenses/1"},
+		{"GET", "/api/categories"},
+		{"POST", "/api/categories"},
+		{"PUT", "/api/categories/makan"},
+		{"DELETE", "/api/categories/makan"},
 		{"GET", "/api/summary"},
 		{"GET", "/api/summary/daily"},
 		{"GET", "/api/summary/weekly"},
@@ -204,6 +208,54 @@ func TestExpenseFlow(t *testing.T) {
 	}
 	if w := e.do("GET", "/api/expenses/1", ""); w.Code != 404 {
 		t.Errorf("baca setelah hapus = %d, mau 404", w.Code)
+	}
+}
+
+func TestCategoryFlow(t *testing.T) {
+	e := newEnv(t)
+	e.login()
+
+	w := e.do("GET", "/api/categories", "")
+	if w.Code != 200 || !strings.Contains(w.Body.String(), `"key":"makan","label":"Makan","direction":"out","color":"makan"`) {
+		t.Fatalf("daftar = %d %s", w.Code, w.Body)
+	}
+
+	w = e.do("POST", "/api/categories", `{"label":"Kopi","direction":"out","color":"terakota"}`)
+	if w.Code != 201 {
+		t.Fatalf("tambah = %d %s", w.Code, w.Body)
+	}
+	var cat struct{ Key string }
+	json.Unmarshal(w.Body.Bytes(), &cat)
+
+	for _, b := range []string{`{}`, `{"label":"Kopi","direction":"out","color":"terakota"}`, `{"label":"X","direction":"out","color":"ungu"}`} {
+		if w := e.do("POST", "/api/categories", b); w.Code != 400 {
+			t.Errorf("tambah %s = %d, mau 400", b, w.Code)
+		}
+	}
+
+	// Transaksi dengan kategori buatan sendiri
+	body := `{"amount_idr":9000,"direction":"out","category":"` + cat.Key + `"}`
+	if w := e.do("POST", "/api/expenses", body); w.Code != 201 {
+		t.Fatalf("catat dengan kategori baru = %d %s", w.Code, w.Body)
+	}
+	if w := e.do("PUT", "/api/categories/"+cat.Key, `{"label":"Ngopi","color":"langit"}`); w.Code != 200 || !strings.Contains(w.Body.String(), `"Ngopi"`) {
+		t.Errorf("ubah = %d %s", w.Code, w.Body)
+	}
+	w = e.do("DELETE", "/api/categories/"+cat.Key, "")
+	if w.Code != 400 || !strings.Contains(w.Body.String(), "masih dipakai 1 transaksi") {
+		t.Errorf("hapus yang dipakai = %d %s", w.Code, w.Body)
+	}
+	if w := e.do("DELETE", "/api/categories/tidak-ada", ""); w.Code != 404 {
+		t.Errorf("hapus tak ada = %d, mau 404", w.Code)
+	}
+	if w := e.do("PUT", "/api/categories/tidak-ada", `{"label":"X","color":"makan"}`); w.Code != 404 {
+		t.Errorf("ubah tak ada = %d, mau 404", w.Code)
+	}
+	if w := e.do("DELETE", "/api/categories/hiburan", ""); w.Code != 204 {
+		t.Errorf("hapus bawaan yang tidak dipakai = %d, mau 204", w.Code)
+	}
+	if w := e.do("POST", "/api/expenses", `{"amount_idr":1,"direction":"out","category":"hiburan"}`); w.Code != 400 {
+		t.Errorf("catat ke kategori terhapus = %d, mau 400", w.Code)
 	}
 }
 

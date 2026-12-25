@@ -1,14 +1,14 @@
 import { h, icon } from '../dom.js';
 import { api, ApiError } from '../api.js';
 import {
-  field, inputClass, labelClass, btnPrimary, categoryMeta, OUT_CATEGORIES, IN_CATEGORIES,
+  field, inputClass, labelClass, btnPrimary, categoryMeta, categoriesFor,
   loadingBlock, errorState, emptyState, toast, segmented,
 } from '../components.js';
 import { todayWIB, dateInputValue, occurredAtFor } from '../format.js';
 
 const idNum = new Intl.NumberFormat('id-ID');
 const DIRECTIONS = [{ value: 'out', label: 'Keluar' }, { value: 'in', label: 'Masuk' }];
-const listFor = (dir) => (dir === 'in' ? IN_CATEGORIES : OUT_CATEGORIES);
+const listFor = (dir) => categoriesFor(dir).map((c) => c.key);
 
 // params.id kosong = tambah, ada = ubah.
 export default async function render(root, params) {
@@ -47,7 +47,7 @@ function shell(backHref, title, child) {
 function form(original, id) {
   const isEdit = Boolean(original);
   let direction = original ? original.direction : 'out';
-  let category = original ? original.category : OUT_CATEGORIES[0];
+  let category = original ? original.category : listFor('out')[0];
   if (!listFor(direction).includes(category)) category = listFor(direction)[0];
 
   // Nominal: hanya digit, tampilan ribuan. Nilai asli = angka dari digit.
@@ -73,7 +73,7 @@ function form(original, id) {
       'aria-pressed': String(on),
       class: `h-11 rounded-full px-4 text-sm font-extrabold ${on ? `${m.tint} ${m.ink} ring-2 ring-brand` : 'border border-line-strong bg-card text-ink-soft'}`,
       onclick: () => { category = c; paintCats(); },
-    }, m.label);
+    }, m.emoji ? `${m.emoji} ${m.label}` : m.label);
   }));
   paintCats();
 

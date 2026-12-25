@@ -1,13 +1,13 @@
 import { h, icon } from '../dom.js';
 import { api } from '../api.js';
-import { cardClass, btnSecondary, categoryMeta, OUT_CATEGORIES, txRow, loadingBlock, emptyState, errorState } from '../components.js';
+import { state } from '../state.js';
+import { cardClass, btnSecondary, categoryMeta, txRow, loadingBlock, emptyState, errorState } from '../components.js';
 import { rupiah, cycleLabel, dateInputValue, dayLabel, todayWIB } from '../format.js';
 
 const NAV_BTN = 'inline-flex size-11 shrink-0 items-center justify-center rounded-item border border-line-strong bg-card text-ink';
 const PILL = 'h-11 shrink-0 rounded-full px-4 text-sm font-extrabold';
 const PILL_ON = 'bg-brand-tint text-brand-ink';
 const PILL_OFF = 'bg-card border border-line-strong text-ink-soft';
-const CATS = ['', ...OUT_CATEGORIES, 'gaji'];
 
 // "YYYY-MM-DD" ditambah n hari. Dihitung di UTC supaya tidak terpengaruh zona lokal.
 function addDays(str, n) {
@@ -32,6 +32,14 @@ export default async function render(root) {
   const totals = h('div', { class: 'grid grid-cols-2 gap-3' });
   const list = h('div', { class: 'flex flex-col gap-4' });
 
+  // Semua kategori dari server. Kategori pemasukan diberi keterangan karena namanya bisa sama dengan pengeluaran.
+  const CATS = ['', ...state.categories.map((c) => c.key)];
+  const pillLabel = (c) => {
+    if (!c) return 'Semua';
+    const cat = state.categories.find((x) => x.key === c);
+    const name = cat.direction === 'in' ? `${cat.label} (masuk)` : cat.label;
+    return cat.emoji ? `${cat.emoji} ${name}` : name;
+  };
   const pills = CATS.map((c) => h('button', {
     type: 'button',
     onclick: () => {
@@ -40,7 +48,7 @@ export default async function render(root) {
       paintPills();
       load();
     },
-  }, c ? categoryMeta(c).label : 'Semua'));
+  }, pillLabel(c)));
   const pillRow = h('div', { class: 'flex gap-2 overflow-x-auto pb-1', role: 'group', 'aria-label': 'Filter kategori' }, pills);
 
   function paintPills() {

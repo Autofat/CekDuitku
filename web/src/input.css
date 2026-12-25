@@ -25,6 +25,11 @@
   --cat-transportasi: #4DB6A6; --cat-transportasi-tint: #D3EFEA; --cat-transportasi-ink: #1F6B60;
   --cat-hiburan: #E58AA3;      --cat-hiburan-tint: #FBDDE5;      --cat-hiburan-ink: #8C2F4A;
   --cat-lainnya: #BDAEA0;      --cat-lainnya-tint: #EFE8DE;      --cat-lainnya-ink: #6A5E54;
+  --cat-hijau: #3E8E3A;        --cat-hijau-tint: #E2F1DE;        --cat-hijau-ink: #2A6527;
+  --cat-limau: #A9C45A;        --cat-limau-tint: #EBF3D0;        --cat-limau-ink: #4B5E10;
+  --cat-terakota: #CE8F6F;     --cat-terakota-tint: #F6E1D5;     --cat-terakota-ink: #7C4527;
+  --cat-baja: #8DA2B6;         --cat-baja-tint: #E2E9EF;         --cat-baja-ink: #3D5164;
+  --cat-langit: #62C2E0;       --cat-langit-tint: #D6F0F8;       --cat-langit-ink: #1B6178;
 
   --tile: #FFFFFF; /* ubin tempat logo di atas latar berwarna */
   --hero-1: #F7B27A; --hero-2: #F9D0A4; --hero-3: #CFE6C6;
@@ -51,6 +56,11 @@
   --cat-transportasi-tint: #14332F; --cat-transportasi-ink: #8FDCCF;
   --cat-hiburan-tint: #40202B;      --cat-hiburan-ink: #F5B3C4;
   --cat-lainnya: #8F8275;           --cat-lainnya-tint: #352D25; --cat-lainnya-ink: #B5A798;
+  --cat-hijau: #5DB559;             --cat-hijau-tint: #1F3320;        --cat-hijau-ink: #9BDB95;
+  --cat-limau-tint: #2E3512;        --cat-limau-ink: #D4E88F;
+  --cat-terakota-tint: #3A241A;     --cat-terakota-ink: #F0BFA3;
+  --cat-baja-tint: #262F38;         --cat-baja-ink: #BCCDDD;
+  --cat-langit-tint: #16313B;       --cat-langit-ink: #9BDDF2;
 
   --tile: #FAF7F2;
   --hero-1: #6B3711; --hero-2: #4A3320; --hero-3: #243D24;
@@ -83,6 +93,11 @@
   --color-cat-transportasi: var(--cat-transportasi); --color-cat-transportasi-tint: var(--cat-transportasi-tint); --color-cat-transportasi-ink: var(--cat-transportasi-ink);
   --color-cat-hiburan: var(--cat-hiburan); --color-cat-hiburan-tint: var(--cat-hiburan-tint); --color-cat-hiburan-ink: var(--cat-hiburan-ink);
   --color-cat-lainnya: var(--cat-lainnya); --color-cat-lainnya-tint: var(--cat-lainnya-tint); --color-cat-lainnya-ink: var(--cat-lainnya-ink);
+  --color-cat-hijau: var(--cat-hijau); --color-cat-hijau-tint: var(--cat-hijau-tint); --color-cat-hijau-ink: var(--cat-hijau-ink);
+  --color-cat-limau: var(--cat-limau); --color-cat-limau-tint: var(--cat-limau-tint); --color-cat-limau-ink: var(--cat-limau-ink);
+  --color-cat-terakota: var(--cat-terakota); --color-cat-terakota-tint: var(--cat-terakota-tint); --color-cat-terakota-ink: var(--cat-terakota-ink);
+  --color-cat-baja: var(--cat-baja); --color-cat-baja-tint: var(--cat-baja-tint); --color-cat-baja-ink: var(--cat-baja-ink);
+  --color-cat-langit: var(--cat-langit); --color-cat-langit-tint: var(--cat-langit-tint); --color-cat-langit-ink: var(--cat-langit-ink);
 
   --shadow-float: var(--shadow-float);
   --shadow-fab: var(--shadow-fab);

@@ -2,6 +2,7 @@
 // kalau tidak, CLI Tailwind tidak melihatnya dan stylenya tidak ikut ter-build.
 
 import { h, icon } from './dom.js';
+import { state } from './state.js';
 import { rupiah, rupiahShort, shortNum, timeHM, dayLabel } from './format.js';
 
 // ---- Class bersama ----
@@ -21,28 +22,40 @@ export function field(labelText, control, hint) {
 }
 
 // ---- Kategori ----
-export const CATEGORIES = {
-  makan: { label: 'Makan', solid: 'bg-cat-makan', tint: 'bg-cat-makan-tint', ink: 'text-cat-makan-ink' },
-  tagihan: { label: 'Tagihan', solid: 'bg-cat-tagihan', tint: 'bg-cat-tagihan-tint', ink: 'text-cat-tagihan-ink' },
-  belanja: { label: 'Belanja', solid: 'bg-cat-belanja', tint: 'bg-cat-belanja-tint', ink: 'text-cat-belanja-ink' },
-  transportasi: { label: 'Transportasi', solid: 'bg-cat-transportasi', tint: 'bg-cat-transportasi-tint', ink: 'text-cat-transportasi-ink' },
-  hiburan: { label: 'Hiburan', solid: 'bg-cat-hiburan', tint: 'bg-cat-hiburan-tint', ink: 'text-cat-hiburan-ink' },
-  lainnya: { label: 'Lainnya', solid: 'bg-cat-lainnya', tint: 'bg-cat-lainnya-tint', ink: 'text-cat-lainnya-ink' },
-  gaji: { label: 'Gaji', solid: 'bg-leaf', tint: 'bg-leaf-tint', ink: 'text-leaf-ink' },
+// Daftar kategori datang dari server (state.categories); di sini hanya pemetaan nama palet ke class.
+// Nama palet sama dengan yang diterima API (makan, tagihan, ..., langit) dan dengan token di input.css.
+export const PALETTES = {
+  makan: { solid: 'bg-cat-makan', tint: 'bg-cat-makan-tint', ink: 'text-cat-makan-ink' },
+  tagihan: { solid: 'bg-cat-tagihan', tint: 'bg-cat-tagihan-tint', ink: 'text-cat-tagihan-ink' },
+  belanja: { solid: 'bg-cat-belanja', tint: 'bg-cat-belanja-tint', ink: 'text-cat-belanja-ink' },
+  transportasi: { solid: 'bg-cat-transportasi', tint: 'bg-cat-transportasi-tint', ink: 'text-cat-transportasi-ink' },
+  hiburan: { solid: 'bg-cat-hiburan', tint: 'bg-cat-hiburan-tint', ink: 'text-cat-hiburan-ink' },
+  lainnya: { solid: 'bg-cat-lainnya', tint: 'bg-cat-lainnya-tint', ink: 'text-cat-lainnya-ink' },
+  hijau: { solid: 'bg-cat-hijau', tint: 'bg-cat-hijau-tint', ink: 'text-cat-hijau-ink' },
+  limau: { solid: 'bg-cat-limau', tint: 'bg-cat-limau-tint', ink: 'text-cat-limau-ink' },
+  terakota: { solid: 'bg-cat-terakota', tint: 'bg-cat-terakota-tint', ink: 'text-cat-terakota-ink' },
+  baja: { solid: 'bg-cat-baja', tint: 'bg-cat-baja-tint', ink: 'text-cat-baja-ink' },
+  langit: { solid: 'bg-cat-langit', tint: 'bg-cat-langit-tint', ink: 'text-cat-langit-ink' },
 };
-export const OUT_CATEGORIES = ['makan', 'transportasi', 'belanja', 'tagihan', 'hiburan', 'lainnya'];
-export const IN_CATEGORIES = ['gaji', 'lainnya'];
+export const PALETTE_NAMES = Object.keys(PALETTES);
 
-export function categoryMeta(cat) {
-  return CATEGORIES[cat] || CATEGORIES.lainnya;
+// Kategori untuk satu arah ('out' atau 'in'), sesuai urutan dari server.
+export function categoriesFor(direction) {
+  return state.categories.filter((c) => c.direction === direction);
 }
 
-// Lingkaran berisi huruf pertama kategori. big = 44px, default 36px.
+// key kategori -> { label, emoji, solid, tint, ink }
+export function categoryMeta(key) {
+  const c = state.categories.find((x) => x.key === key);
+  return { label: c ? c.label : key, emoji: c ? c.emoji : '', ...(PALETTES[c && c.color] || PALETTES.lainnya) };
+}
+
+// Lingkaran berisi emoji kategori, atau huruf pertama kalau tanpa emoji. big = 44px, default 36px.
 export function categoryIcon(cat, big = false) {
   const m = categoryMeta(cat);
   const size = big ? 'size-11' : 'size-9';
-  return h('span', { class: `${size} ${m.tint} ${m.ink} flex shrink-0 items-center justify-center rounded-full text-caption font-extrabold`, 'aria-hidden': 'true' },
-    m.label[0]);
+  return h('span', { class: `${size} ${m.tint} ${m.ink} flex shrink-0 items-center justify-center rounded-full ${m.emoji ? 'text-base' : 'text-caption font-extrabold'}`, 'aria-hidden': 'true' },
+    m.emoji || m.label[0]);
 }
 
 // ---- Daftar transaksi ----

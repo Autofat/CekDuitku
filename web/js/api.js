@@ -53,6 +53,11 @@ export const api = {
   weekly: (cycle) => request('GET', '/api/summary/weekly' + q({ cycle })),
   merchants: (cycle) => request('GET', '/api/summary/merchants' + q({ cycle })),
 
+  getCategories: () => request('GET', '/api/categories'),
+  createCategory: (body) => request('POST', '/api/categories', body),
+  updateCategory: (key, body) => request('PUT', `/api/categories/${key}`, body),
+  deleteCategory: (key) => request('DELETE', `/api/categories/${key}`),
+
   getSettings: () => request('GET', '/api/settings'),
   putSettings: (body) => request('PUT', '/api/settings', body),
 };

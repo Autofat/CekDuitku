@@ -19,6 +19,7 @@ const routes = [
   { re: /^\/tagihan$/, nav: 'tagihan', title: 'Tagihan', name: 'Tagihan', load: () => import('./screens/segera.js') },
   { re: /^\/gaji$/, nav: 'gaji', title: 'Bagi gaji', name: 'Bagi gaji', load: () => import('./screens/segera.js') },
   { re: /^\/pengaturan$/, nav: 'pengaturan', title: 'Pengaturan', load: () => import('./screens/settings.js') },
+  { re: /^\/kategori$/, nav: 'pengaturan', title: 'Kategori', load: () => import('./screens/kategori.js') },
 ];
 
 const app = document.getElementById('app');
@@ -32,7 +33,7 @@ setUnauthorizedHandler(() => {
 
 async function ensureSession() {
   if (state.settings) return;
-  state.settings = await api.getSettings();
+  [state.settings, state.categories] = await Promise.all([api.getSettings(), api.getCategories()]);
   applyTheme(state.settings.theme);
 }
 
